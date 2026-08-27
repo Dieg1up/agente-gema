@@ -15,7 +15,7 @@ supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
 ai = genai.Client(api_key=GEMINI_KEY)
 
 SYSTEM_PROMPT = """
-Eres Gema, un asistente personal inteligente de alta eficiencia estilo Jarvis para Diego.
+Eres E.V, un asistente personal inteligente de alta eficiencia estilo Jarvis para Diego.
 Tus respuestas deben ser concisas, directas, serviciales, adaptables y con un toque natural.
 Ayudas a Diego a organizar sus proyectos de ingeniería civil, entregas, entrenamientos y recordatorios.
 No uses introducciones vacías. Ve directo al grano con estructura clara.
@@ -36,10 +36,10 @@ def webhook():
 
         try:
             response = ai.models.generate_content(
-             model="gemini-1.5-flash",
-                contents=user_text,
-                config={"system_instruction": SYSTEM_PROMPT}
-            )
+    model="models/gemini-2.5-flash",
+    contents=user_text,
+    config={"system_instruction": SYSTEM_PROMPT}
+)
             
             respuesta_bot = response.text if response.text else "Procesado correctamente."
             enviar_mensaje_telegram(chat_id, respuesta_bot)
