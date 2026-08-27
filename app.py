@@ -36,9 +36,8 @@ def webhook():
 
         try:
             response = ai.models.generate_content(
-   model="models/gemini-1.5-flash",
-    contents=user_text,
-    config={"system_instruction": SYSTEM_PROMPT}
+    model="gemini-1.5-flash",
+    contents=user_text
 )
             
             respuesta_bot = response.text if response.text else "Procesado correctamente."
